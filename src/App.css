@@ -1,38 +1,176 @@
-.App {
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.pokemon-input {
+  width: 200px;
+  background-color: #F2F2F2;
+  padding: 8px 10px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid black;
+}
+
+.pokemon-loader {
+  margin: 50% auto;
+}
+
+/* HTML: <div class="loader"></div> */
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: calc(100px*0.707);
+  height: calc(100px*0.707);
+  background: #8d7958;
+  clip-path: polygon(0 0, 50% 15%, 100% 0, 85% 50%, 100% 100%, 50% 85%, 0 100%, 15% 50%);
+  -webkit-mask:
+    radial-gradient(circle closest-side, #0000 92%, #000) top /100% 33.4%,
+    radial-gradient(circle closest-side, #0000 92%, #000) left /33.4% 33.4%,
+    radial-gradient(circle 5px, #0000 92%, #000) center/33.3% 33.3%,
+    radial-gradient(circle closest-side, #0000 92%, #000) right /33.4% 33.4%,
+    radial-gradient(circle closest-side, #0000 92%, #000) bottom/100% 33.4%;
+  -webkit-mask-repeat: no-repeat;
+  animation: l4 1.5s infinite linear;
+}
+
+@keyframes l4 {
+  100% {
+    transform: rotate(1turn)
+  }
+}
+
+.pokemon-app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.pokemon-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.pokemon-image-container {
+  background-color: #F2F2F2;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.pokemon-image {
+  width: 100%;
+  height: auto;
+
+}
+
+.pokemon-name {
+  margin: 0px;
+}
+
+.pokemon-id {
+  color: #919191;
+  font-weight: bold;
+  margin: 5px 0px 8px 0px;
+}
+
+.pokemon-descr {
+  padding: 15px;
+  font-size: 14px;
+}
+
+.pokemon-stats {
+  text-align: left;
+}
+
+.pokemon-stats h3 {
+  margin: 5px 0px;
+  text-align: center;
+}
+
+.pokemon-stats p {
+  margin: 0px 0px 2px 0px;
+  font-size: 12px;
+}
+
+.type-fire {
+  background-color: #F08030;
+}
+
+.type-flying {
+  background-color: #8ddbe7;
+}
+
+.type-grass {
+  background-color: #aee78d;
+}
+
+.type-ice {
+  background-color: #8dc0e7;
+}
+
+.type-poison {
+  background-color: #8de7c4;
+}
+
+.type-water {
+  background-color: #529dee;
+}
+
+.type-bug {
+  background-color: #b88cef;
+}
+
+.type-normal {
+  background-color: #edde9a;
+}
+
+.type-electric {
+  background-color: #e9ee52;
+}
+
+.type-ground {
+  background-color: #aa9d68;
+}
+
+.type-fairy {
+  background-color: #dadea2;
+}
+
+.type-fighting {
+  background-color: #e7a097;
+}
+
+.type-psychic {
+  background-color: #97e7e3;
+}
+
+.type-rock {
+  background-color: #8e9a99;
+}
+
+.type-steel {
+  background-color: #b4cccb;
+}
+
+.type-ghost {
+  background-color: #c384a8;
+}
+
+.type-badge {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 5px 10px;
+  margin: 0px 3px 0px 3px;
   color: white;
-}
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
