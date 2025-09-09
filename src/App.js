@@ -12,17 +12,13 @@ function App() {
   const [searchTerm, setSearchTerm] = useState('');
   // состояние для пагинации ('Загрузить ещё')
   const [offset, setOffset] = useState(0);
-  // Состояние для отслеживания первоначальной загрузки
-  const [initialLoad, setInitialLoad] = useState(true)
 
 
 
   useEffect(() => {
-    if (!initialLoad && offset === 0) return
-
+    let ignore = false;
     const fetchPokemons = async () => {
       try {
-
         const fetchData = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=12&offset=${offset}`);
         const data = await fetchData.json();
 
@@ -32,17 +28,23 @@ function App() {
 
         const detailedPokemons = await Promise.all(detailedPromises);
 
-        setPokemons(prevPokemons => [...prevPokemons, ...detailedPokemons]);
+        if (!ignore) {
+          setPokemons(prevPok => [...prevPok, ...detailedPokemons]);
+        }
 
       } catch (error) {
         console.error("Не удалось загрузить покемонов: ", error);
       } finally {
-        setLoading(false);
-        setInitialLoad(false);
+        if (!ignore) {
+          setLoading(false);
+        }
       }
     };
     fetchPokemons();
-  }, [offset, initialLoad]);
+    return () => {
+      ignore = true;
+    };
+  }, [offset]);
 
   // Если данные еще грузятся, показываем сообщение
   if (loading) {
@@ -57,15 +59,24 @@ function App() {
     setOffset(prevOffset => prevOffset + 12);
   }
 
+  if (filteredPokemons) {
+
+  }
+
   return (
     <div className="pokemon-app">
-      <input value={searchTerm} onChange={handleInput}></input>
+      <div class="pokemon-input-wrapper">
+        <input name='pokemon-input' className='pokemon-input' value={searchTerm} onChange={handleInput} placeholder='Найти покемона' />
+      </div>
       <div className="pokemon-grid">
         {filteredPokemons.map(pokemon => (
           <PokemonCard key={pokemon.id} pokemon={pokemon} />
         ))}
       </div>
-      <button onClick={handleLoadMore}>Загрузить ещё</button>
+      {searchTerm === '' && (
+        <button onClick={handleLoadMore} className='pokemon-button'>Загрузить ещё</button>
+      )
+      }
     </div >
   );
 }

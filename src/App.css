@@ -10,15 +10,50 @@ body {
   text-align: center;
   font-size: 14px;
   font-weight: bold;
-  border: 1px solid black;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgb(140, 140, 140);
+  color: #404040;
+  transition: all 0.2s ease-in-out;
+
+  &:focus-visible {
+    outline: none;
+    border-color: rgb(65, 65, 65);
+  }
+
+  &::placeholder {
+    color: #999;
+    opacity: 1;
+  }
+}
+
+.pokemon-button {
+  margin-top: 15px;
+  background-color: #F2F2F2;
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 10px;
+  border: 2px solid rgb(140, 140, 140);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.1s;
+  color: #999;
+
+  &:active {
+    margin-top: 18px;
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: rgb(65, 65, 65);
+  }
 }
 
 .pokemon-loader {
-  margin: 50% auto;
+  margin: 50vh auto;
 }
 
-/* HTML: <div class="loader"></div> */
-/* HTML: <div class="loader"></div> */
 .loader {
   width: calc(100px*0.707);
   height: calc(100px*0.707);
